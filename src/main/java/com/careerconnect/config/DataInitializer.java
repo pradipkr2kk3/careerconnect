@@ -15,22 +15,36 @@ public class DataInitializer implements CommandLineRunner {
 
     public static final String ADMIN_EMAIL = "adminofcareerconnect@gmail.com";
     public static final String ADMIN_PASSWORD = "Pradipkr@123";
+    private static final String OLD_ADMIN_EMAIL = "admin@careerconnect.com";
 
     private final UserRepository users;
     private final SkillRepository skills;
 
     @Override
     public void run(String... args) {
-        if (!users.existsByEmail(ADMIN_EMAIL)) {
-            User admin = new User();
-            admin.setUserName("Administrator");
-            admin.setEmail(ADMIN_EMAIL);
-            admin.setPassword(new BCryptPasswordEncoder().encode(ADMIN_PASSWORD));
-            admin.setAddress("Head office");
-            admin.setRole("ADMIN");
-            users.save(admin);
-            System.out.println(">>> Admin created: " + ADMIN_EMAIL + " / " + ADMIN_PASSWORD);
+        if (!OLD_ADMIN_EMAIL.equalsIgnoreCase(ADMIN_EMAIL)) {
+            users.findByEmail(OLD_ADMIN_EMAIL).ifPresent(oldAdmin -> {
+                try {
+                    users.delete(oldAdmin);
+                    System.out.println(">>> Old admin deleted: " + OLD_ADMIN_EMAIL);
+                } catch (Exception ex) {
+                    oldAdmin.setRole("USER");
+                    users.save(oldAdmin);
+                    System.out.println(">>> Old admin demoted to USER: " + OLD_ADMIN_EMAIL);
+                }
+            });
         }
+
+        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+        User admin = users.findByEmail(ADMIN_EMAIL).orElseGet(User::new);
+        admin.setUserName("Administrator");
+        admin.setEmail(ADMIN_EMAIL);
+        admin.setPassword(encoder.encode(ADMIN_PASSWORD));
+        admin.setAddress("Head office");
+        admin.setRole("ADMIN");
+        users.save(admin);
+        System.out.println(">>> Admin synced: " + ADMIN_EMAIL);
+
         if (skills.count() == 0) {
             String[][] seed = {
                 {"Java", "Programming"}, {"Spring Boot", "Programming"}, {"Python", "Programming"},
