@@ -1,4 +1,3 @@
-/* Recruiter dashboard */
 const STATUSES = ['APPLIED', 'SHORTLISTED', 'HIRED', 'REJECTED'];
 
 const views = {

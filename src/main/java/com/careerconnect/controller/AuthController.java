@@ -24,7 +24,6 @@ public class AuthController {
     private final CompanyRepository companies;
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
-    /** Job seeker registration. */
     @PostMapping("/register")
     public Map<String, Object> register(@RequestBody User body, HttpSession session) {
         need(body.getUserName(), "Name");
@@ -43,7 +42,6 @@ public class AuthController {
         return Map.of("role", SEEKER, "name", saved.getUserName());
     }
 
-    /** Login for job seekers and the admin (both live in the users table). */
     @PostMapping("/login")
     public Map<String, Object> loginUser(@RequestBody Map<String, String> body, HttpSession session) {
         String email = body.getOrDefault("email", "").trim().toLowerCase();
@@ -55,7 +53,6 @@ public class AuthController {
         return Map.of("role", u.getRole(), "name", u.getUserName());
     }
 
-    /** Recruiter (company) registration. */
     @PostMapping("/company/register")
     public Map<String, Object> registerCompany(@RequestBody Company body, HttpSession session) {
         need(body.getCompanyName(), "Company name");

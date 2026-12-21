@@ -9,7 +9,6 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Component;
 
-/** Runs on startup: creates the first admin account and a starter list of skills. */
 @Component
 @RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {

@@ -13,7 +13,6 @@ import java.util.Map;
 
 import static com.careerconnect.security.AuthHelper.*;
 
-/** Everything a logged-in job seeker can do: dashboard, education, skills, experience, jobs, applications. */
 @RestController
 @RequestMapping("/api/seeker")
 @RequiredArgsConstructor

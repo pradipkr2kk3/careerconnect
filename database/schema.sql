@@ -1,4 +1,4 @@
--- CareerConnect: 12 tables from the relational model
+create DATABASE CareerConnect;
 
 CREATE TABLE IF NOT EXISTS users (
     user_id     BIGSERIAL PRIMARY KEY,

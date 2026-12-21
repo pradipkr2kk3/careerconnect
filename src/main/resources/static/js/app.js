@@ -1,4 +1,3 @@
-/* Shared helpers used by every page */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -52,7 +51,6 @@ async function logout() {
   location.href = '/';
 }
 
-/** Sidebar navigation: buttons carry data-view="x" and views = { x: loaderFunction } */
 function initNav(views, first) {
   const show = name => {
     $$('.side button').forEach(b => b.classList.toggle('on', b.dataset.view === name));

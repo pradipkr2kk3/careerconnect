@@ -10,7 +10,6 @@ import java.util.Map;
 
 import static com.careerconnect.security.AuthHelper.*;
 
-/** The admin manages job seekers and recruiters. */
 @RestController
 @RequestMapping("/api/admin")
 @RequiredArgsConstructor

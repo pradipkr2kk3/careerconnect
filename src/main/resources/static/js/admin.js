@@ -1,4 +1,3 @@
-/* Admin dashboard */
 const views = {
   async dashboard() {
     const d = await api('/admin/stats');
