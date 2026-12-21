@@ -13,8 +13,8 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner {
 
-    public static final String ADMIN_EMAIL = "admin@careerconnect.com";
-    public static final String ADMIN_PASSWORD = "Admin@123";
+    public static final String ADMIN_EMAIL = "adminofcareerconnect@gmail.com";
+    public static final String ADMIN_PASSWORD = "Pradipkr@123";
 
     private final UserRepository users;
     private final SkillRepository skills;
