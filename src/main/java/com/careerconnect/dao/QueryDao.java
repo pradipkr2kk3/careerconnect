@@ -7,7 +7,6 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 import java.util.Map;
 
-/** Read queries that join several tables. Column aliases are camelCase so the JSON matches the frontend. */
 @Repository
 @RequiredArgsConstructor
 public class QueryDao {

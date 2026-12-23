@@ -4,7 +4,6 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 
-/** Very small session-based auth: the role and id of the logged-in person live in the HTTP session. */
 public final class AuthHelper {
 
     public static final String SEEKER = "JOB_SEEKER";
